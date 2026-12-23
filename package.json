@@ -8,7 +8,11 @@
   "engines": {
     "node": ">=22"
   },
+  "bin": {
+    "wirelens": "bin/cli.js"
+  },
   "scripts": {
+    "demo": "node bin/cli.js demo",
     "lint": "eslint .",
     "test": "node --test --experimental-test-coverage --test-coverage-include='src/**/*.js' --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=90 'test/**/*.test.js'",
     "check": "npm run lint && npm test"
