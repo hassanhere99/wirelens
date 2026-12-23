@@ -1,0 +1,21 @@
+{
+  "name": "wirelens",
+  "version": "0.1.0",
+  "description": "See what HTTP exposes and HTTPS hides, from capture files you already have",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test --experimental-test-coverage --test-coverage-include='src/**/*.js' --test-coverage-lines=90 --test-coverage-branches=80 --test-coverage-functions=90 'test/**/*.test.js'",
+    "check": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  }
+}
