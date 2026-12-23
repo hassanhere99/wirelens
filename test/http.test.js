@@ -111,4 +111,9 @@ test('bounds the number of messages and stays fast on hostile input', { timeout:
   assert.equal(parse('GET '.repeat(500_000)).messages.length, 0);
   assert.equal(parse('x'.repeat(3_000_000)).skipped, 3_000_000);
   assert.ok(parse('HTTP/1.1 '.repeat(200_000), 'response').messages.length <= 1);
+  for (const nearMiss of ['HTTP/1.1 200\rx', 'HTTP/1.1 200 \r']) {
+    const started = Date.now();
+    parse(`z${nearMiss.repeat(150_000)}`, 'response');
+    assert.ok(Date.now() - started < 2_000, `${Date.now() - started} ms`);
+  }
 });

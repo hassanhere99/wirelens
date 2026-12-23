@@ -18,9 +18,10 @@ const KINDS = {
     fields: ([, method, target, version = '']) => ({ method, target, version }),
   },
   response: {
-    line: /^HTTP\/(1\.\d) +(\d{3})(?: (.*))?$/,
-    partial: /^HTTP\/(1\.\d) +(\d{3})(?: (.*))?$/,
-    search: () => /HTTP\/1\.\d \d{3}[ \r\n]/g,
+    line: /^HTTP\/(1\.\d) +(\d{3})(?: (.*))?$/s,
+    partial: /^HTTP\/(1\.\d) +(\d{3})(?: (.*))?$/s,
+    // Every match must parse, or a long line full of near misses is read over and over.
+    search: () => /HTTP\/1\.\d \d{3}(?: |\r?\n)/g,
     fields: ([, version, status, reason = '']) => ({ version, status: Number(status), reason }),
   },
 };
